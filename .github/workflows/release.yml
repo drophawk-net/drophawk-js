@@ -61,7 +61,7 @@ jobs:
         with:
           bun-version: "1.3.10"
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
@@ -84,7 +84,7 @@ jobs:
       # The App token pushes the version commit and opens the PR. A pull request opened with GITHUB_TOKEN would not trigger CI;
       # this one does. The token is scoped to this repository and expires with the job.
       - id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.DROPHAWK_JS_RELEASE_CLIENT_ID }}
           private-key: ${{ secrets.DROPHAWK_JS_RELEASE_PRIVATE_KEY }}
@@ -122,7 +122,7 @@ jobs:
         with:
           bun-version: "1.3.10"
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
@@ -179,7 +179,7 @@ jobs:
 
       # Trusted publishing needs npm >= 11.5.1 and Node >= 22.14. setup-node v7
       # does not export a dummy NODE_AUTH_TOKEN, which would stop npm from using OIDC.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
